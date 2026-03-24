@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kiran Jala - Simple & Animated Portfolio | React Frontend Developer">
+    <title>Kiran Jala | Simple & Animated</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+        
+        :root {
+            --accent: #00d4ff;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, transform, opacity;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+            display: flex;
+        }
+        
+        .tailwind-config {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #00d4ff;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, #00d4ff, #00ffaa);
+            bottom: -6px;
+            left: 0;
+        }
+        
+        /* Simple smooth animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .skill-bar {
+            animation: skillGrow 1.5s ease forwards;
+        }
+        
+        .hero-name {
+            animation: typing 3.5s steps(20, end) forwards,
+                       blink 0.8s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+    </style>
+</head>
+<body class="tailwind-config bg-zinc-950 text-white overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-zinc-950/90 backdrop-blur-xl border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-emerald-400 rounded-2xl flex items-center justify-center text-xl font-bold">KJ</div>
+                <h1 class="heading-font text-2xl font-semibold tracking-tighter">Kiran Jala</h1>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" onclick="navigateToSection(this)" class="nav-link">About</a>
+                <a href="#education" onclick="navigateToSection(this)" class="nav-link">Education</a>
+                <a href="#skills" onclick="navigateToSection(this)" class="nav-link">Skills</a>
+                <a href="#demos" onclick="navigateToSection(this)" class="nav-link">Demos</a>
+                <a href="#projects" onclick="navigateToSection(this)" class="nav-link">Projects</a>
+                <a href="#contact" onclick="navigateToSection(this)" class="nav-link">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="KIRAN JALA.pdf" download="KIRAN_JALA_Resume.pdf"
+                   class="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-cyan-400 to-emerald-400 text-black font-semibold rounded-3xl text-sm">
+                    <i class="fa-solid fa-download"></i>
+                    Resume
+                </a>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden w-11 h-11 flex items-center justify-center text-2xl bg-white/10 hover:bg-white/20 rounded-2xl">
+                    <i id="hamburger-icon" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 px-6 py-4">
+            <div class="flex flex-col gap-4 text-base font-medium">
+                <a href="#about" onclick="toggleMobileMenu()" class="py-2">About</a>
+                <a href="#education" onclick="toggleMobileMenu()" class="py-2">Education</a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="py-2">Skills</a>
+                <a href="#demos" onclick="toggleMobileMenu()" class="py-2">Demos</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="py-2">Projects</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO - Simple & Animated -->
+    <header id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/10 text-white/80 text-sm px-5 py-2 rounded-3xl border border-white/10">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    Open to Internships
+                </div>
+                
+                <h1 class="heading-font text-6xl md:text-7xl font-bold leading-none tracking-tighter">
+                    Hi, I'm <span id="hero-name" class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 hero-name inline-block overflow-hidden whitespace-nowrap border-r-2 border-cyan-400">Kiran Jala</span>
+                </h1>
+                
+                <p class="text-2xl md:text-3xl text-white/80 font-medium fade-in" style="animation-delay: 800ms">
+                    Third-year B.Tech CSE • React Frontend Developer
+                </p>
+                
+                <p class="max-w-lg text-lg text-white/70 leading-relaxed fade-in" style="animation-delay: 1200ms">
+                    Simple, clean, and beautifully animated portfolio. Built to show exactly what I can create for your team.
+                </p>
+
+                <div class="flex flex-wrap gap-4 fade-in" style="animation-delay: 1600ms">
+                    <a href="#demos" class="px-8 py-4 bg-white text-zinc-950 font-semibold rounded-3xl flex items-center gap-3 hover:scale-105">
+                        <i class="fa-brands fa-react"></i>
+                        Try Simple Demos
+                    </a>
+                    <a href="#contact" class="px-8 py-4 border-2 border-cyan-400 hover:bg-cyan-400 hover:text-black font-semibold rounded-3xl flex items-center gap-3">
+                        Let's Connect
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-8 pt-6 border-t border-white/10 fade-in" style="animation-delay: 2000ms">
+                    <p class="flex items-center gap-2"><i class="fa-solid fa-location-dot"></i> Hyderabad, Telangana</p>
+                    <a href="tel:+917815828391" class="flex items-center gap-2">+91 78158 28391</a>
+                </div>
+            </div>
+
+            <!-- Animated Avatar -->
+            <div class="flex justify-center md:justify-end fade-in" style="animation-delay: 400ms">
+                <div class="relative w-80 h-80 md:w-96 md:h-96">
+                    <div class="absolute inset-0 bg-gradient-to-br from-cyan-400/20 to-emerald-400/20 rounded-3xl flex items-center justify-center animate-pulse">
+                        <div class="w-72 h-72 bg-zinc-900 rounded-3xl border-4 border-cyan-400/30 overflow-hidden">
+                            <img src="kiran.jpeg" 
+                                 alt="Kiran Jala" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-5">
+                <span class="px-4 py-1 bg-cyan-400/10 text-cyan-400 text-sm font-medium rounded-3xl">SIMPLE &amp; CLEAN</span>
+                <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-4 fade-in">Turning ideas into beautiful web experiences</h2>
+            </div>
+            <div class="md:col-span-7 text-lg text-white/70 leading-relaxed fade-in">
+                Third-year B.Tech Computer Science student at Avanthi Institute of Engineering and Technology, Hyderabad. 
+                I love building clean, responsive, and user-friendly websites using React, JavaScript, HTML &amp; CSS.
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="bg-zinc-900 py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-header heading-font text-5xl font-semibold tracking-tighter mb-12 fade-in">Education</h2>
+            <div class="bg-zinc-800 rounded-3xl p-10 border border-white/10 fade-in">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div>
+                        <h3 class="text-3xl font-semibold">B.Tech, Computer Science and Engineering</h3>
+                        <p class="text-cyan-400">Avanthi Institute of Engineering and Technology, Hyderabad</p>
+                    </div>
+                    <div class="text-5xl font-light text-white/40">2023 — Present</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS - Simple animated bars -->
+    <section id="skills" class="max-w-7xl mx-auto px-6 py-24">
+        <h2 class="section-header heading-font text-5xl font-semibold tracking-tighter mb-12 fade-in">Skills</h2>
+        
+        <div class="grid md:grid-cols-2 gap-12">
+            <!-- Technical -->
+            <div class="space-y-8 fade-in">
+                <h3 class="text-2xl font-semibold flex items-center gap-3"><i class="fa-solid fa-code text-cyan-400"></i> Technical Skills</h3>
+                <div class="space-y-7">
+                    <div>
+                        <div class="flex justify-between text-sm mb-2"><span>HTML5 + CSS3</span><span class="font-medium">95%</span></div>
+                        <div class="h-2 bg-white/10 rounded-full"><div class="skill-bar h-2 bg-cyan-400 rounded-full w-0" style="animation-delay: 200ms; width: 95%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2"><span>JavaScript</span><span class="font-medium">90%</span></div>
+                        <div class="h-2 bg-white/10 rounded-full"><div class="skill-bar h-2 bg-cyan-400 rounded-full w-0" style="animation-delay: 400ms; width: 90%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2"><span>React</span><span class="font-medium">85%</span></div>
+                        <div class="h-2 bg-white/10 rounded-full"><div class="skill-bar h-2 bg-cyan-400 rounded-full w-0" style="animation-delay: 600ms; width: 85%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2"><span>Python (Basics)</span><span class="font-medium">70%</span></div>
+                        <div class="h-2 bg-white/10 rounded-full"><div class="skill-bar h-2 bg-cyan-400 rounded-full w-0" style="animation-delay: 800ms; width: 70%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soft + Tools -->
+            <div class="fade-in">
+                <h3 class="text-2xl font-semibold mb-8 flex items-center gap-3"><i class="fa-solid fa-users text-emerald-400"></i> Soft Skills &amp; Tools</h3>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-zinc-900 rounded-3xl p-6 text-center">Teamwork</div>
+                    <div class="bg-zinc-900 rounded-3xl p-6 text-center">Problem Solving</div>
+                    <div class="bg-zinc-900 rounded-3xl p-6 text-center">Time Management</div>
+                    <div class="flex flex-col items-center bg-zinc-900 rounded-3xl p-6">
+                        <i class="fa-brands fa-vscode text-5xl text-blue-400 mb-2"></i>
+                        VS Code
+                    </div>
+                    <div class="flex flex-col items-center bg-zinc-900 rounded-3xl p-6">
+                        <i class="fa-brands fa-github text-5xl mb-2"></i>
+                        GitHub
+                    </div>
+                    <div class="flex flex-col items-center bg-zinc-900 rounded-3xl p-6">
+                        <i class="fa-solid fa-cloud text-5xl text-purple-400 mb-2"></i>
+                        Vercel
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMPLE REACT DEMOS -->
+    <section id="demos" class="bg-zinc-900 py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-header heading-font text-5xl font-semibold tracking-tighter mb-12 fade-in">Simple React-Style Demos</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Counter -->
+                <div class="bg-zinc-800 rounded-3xl p-8 border border-white/10 fade-in">
+                    <h3 class="text-2xl font-semibold mb-6 flex items-center gap-2"><i class="fa-brands fa-react text-cyan-400"></i> Counter</h3>
+                    <div class="text-center py-8 bg-black/40 rounded-2xl">
+                        <p class="text-7xl font-light mb-6" id="counter-value">0</p>
+                        <div class="flex justify-center gap-4">
+                            <button onclick="decrementCounter()" class="w-12 h-12 bg-white/10 hover:bg-white/20 text-2xl rounded-2xl flex items-center justify-center">-</button>
+                            <button onclick="resetCounter()" class="px-8 py-3 bg-white/10 hover:bg-white/20 rounded-2xl text-sm font-medium">RESET</button>
+                            <button onclick="incrementCounter()" class="w-12 h-12 bg-white/10 hover:bg-white/20 text-2xl rounded-2xl flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Todo -->
+                <div class="bg-zinc-800 rounded-3xl p-8 border border-white/10 fade-in">
+                    <h3 class="text-2xl font-semibold mb-6 flex items-center gap-2"><i class="fa-brands fa-react text-cyan-400"></i> Todo List</h3>
+                    <div class="flex gap-2 mb-4">
+                        <input id="todo-input" type="text" class="flex-1 bg-black/50 border border-white/10 focus:border-cyan-400 rounded-2xl px-5 py-3 outline-none" placeholder="Add task...">
+                        <button onclick="addTodo()" class="bg-cyan-400 hover:bg-cyan-300 text-black px-6 rounded-2xl font-medium">Add</button>
+                    </div>
+                    <div id="todo-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                </div>
+
+                <!-- Form -->
+                <div class="bg-zinc-800 rounded-3xl p-8 border border-white/10 fade-in">
+                    <h3 class="text-2xl font-semibold mb-6 flex items-center gap-2"><i class="fa-brands fa-react text-cyan-400"></i> Live Form</h3>
+                    <form onsubmit="handleFormSubmit(event)" class="space-y-6">
+                        <input id="form-name" type="text" placeholder="Your name" class="w-full bg-black/50 border border-white/10 focus:border-cyan-400 rounded-2xl px-5 py-4 outline-none">
+                        <input id="form-email" type="email" placeholder="Email" class="w-full bg-black/50 border border-white/10 focus:border-cyan-400 rounded-2xl px-5 py-4 outline-none">
+                        <textarea id="form-message" rows="3" placeholder="Message..." class="w-full bg-black/50 border border-white/10 focus:border-cyan-400 rounded-2xl px-5 py-4 outline-none"></textarea>
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-cyan-400 to-emerald-400 text-black font-semibold rounded-3xl">Send Message</button>
+                    </form>
+                    <div id="form-success" class="hidden mt-4 text-emerald-400 text-center font-medium">✅ Sent successfully!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="max-w-7xl mx-auto px-6 py-24">
+        <h2 class="section-header heading-font text-5xl font-semibold tracking-tighter mb-12 fade-in">Featured Projects</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div onclick="openProjectModal(1)" class="bg-zinc-900 rounded-3xl overflow-hidden border border-white/10 hover:border-cyan-400 cursor-pointer fade-in">
+                <div class="h-52 bg-gradient-to-br from-cyan-400 to-emerald-400 flex items-center justify-center text-8xl">🌐</div>
+                <div class="p-8">
+                    <h3 class="text-2xl font-semibold mb-2">This Portfolio</h3>
+                    <p class="text-white/70">Clean, simple, and nicely animated — exactly what you’re viewing right now.</p>
+                </div>
+            </div>
+            <div onclick="openProjectModal(2)" class="bg-zinc-900 rounded-3xl overflow-hidden border border-white/10 hover:border-cyan-400 cursor-pointer fade-in">
+                <div class="h-52 bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-8xl">✅</div>
+                <div class="p-8">
+                    <h3 class="text-2xl font-semibold mb-2">TaskFlow Todo</h3>
+                    <p class="text-white/70">React todo app with live state (see demo above).</p>
+                </div>
+            </div>
+            <div onclick="openProjectModal(3)" class="bg-zinc-900 rounded-3xl overflow-hidden border border-white/10 hover:border-cyan-400 cursor-pointer fade-in">
+                <div class="h-52 bg-gradient-to-br from-orange-400 to-red-400 flex items-center justify-center text-8xl">📊</div>
+                <div class="p-8">
+                    <h3 class="text-2xl font-semibold mb-2">Expense Tracker</h3>
+                    <p class="text-white/70">Beautiful dashboard with React interactivity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT MODAL -->
+    <div onclick="if(event.target.id==='project-modal')closeProjectModal()" id="project-modal" class="hidden fixed inset-0 bg-black/80 z-[9999] flex items-center justify-center p-6">
+        <div onclick="event.stopImmediatePropagation()" class="bg-zinc-900 max-w-2xl w-full rounded-3xl p-10 relative">
+            <button onclick="closeProjectModal()" class="absolute top-6 right-6 text-3xl text-white/60 hover:text-white">×</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact" class="bg-gradient-to-br from-zinc-900 to-black py-24">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="heading-font text-5xl font-semibold tracking-tighter mb-6 fade-in">Let's build something simple &amp; beautiful together</h2>
+            <div class="inline-flex flex-col md:flex-row gap-6 bg-zinc-900 rounded-3xl p-8 border border-white/10">
+                <a href="mailto:kiranjala241@gmail.com" class="flex-1 flex items-center justify-center gap-4 px-10 py-6 hover:bg-white/10 rounded-3xl group">
+                    <div class="text-4xl text-cyan-400"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <span class="block text-sm text-white/50">EMAIL</span>
+                        <span class="text-2xl font-semibold group-hover:text-cyan-400">kiranjala241@gmail.com</span>
+                    </div>
+                </a>
+                <a href="tel:+917815828391" class="flex-1 flex items-center justify-center gap-4 px-10 py-6 hover:bg-white/10 rounded-3xl group">
+                    <div class="text-4xl text-emerald-400"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <span class="block text-sm text-white/50">PHONE</span>
+                        <span class="text-2xl font-semibold group-hover:text-emerald-400">+91 78158 28391</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 text-center text-white/40 text-sm">
+            © 2026 Kiran Jala • Hyderabad, Telangana • Simple &amp; Animated Portfolio
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind
+        function initializeTailwind() {
+            return { config(userConfig = {}) { return { content: [], theme: { extend: {} }, plugins: [], ...userConfig } }, theme: { extend: {} } }
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu')
+            const icon = document.getElementById('hamburger-icon')
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden')
+                menu.classList.add('flex', 'flex-col')
+                icon.classList.replace('fa-bars', 'fa-xmark')
+            } else {
+                menu.classList.add('hidden')
+                menu.classList.remove('flex', 'flex-col')
+                icon.classList.replace('fa-xmark', 'fa-bars')
+            }
+        }
+
+        // Navigation
+        function navigateToSection(el) {
+            const target = document.querySelector(el.getAttribute('href'))
+            if (target) target.scrollIntoView({ behavior: 'smooth' })
+            if (window.innerWidth < 768) toggleMobileMenu()
+        }
+
+        // Counter demo
+        let count = 0
+        function incrementCounter() { count++; document.getElementById('counter-value').textContent = count }
+        function decrementCounter() { count--; document.getElementById('counter-value').textContent = count }
+        function resetCounter() { count = 0; document.getElementById('counter-value').textContent = count }
+
+        // Todo demo
+        let todos = []
+        function renderTodos() {
+            const container = document.getElementById('todo-list')
+            container.innerHTML = ''
+            todos.forEach((todo, i) => {
+                const div = document.createElement('div')
+                div.className = `flex items-center justify-between bg-white/5 px-4 py-3 rounded-2xl ${todo.done ? 'line-through opacity-60' : ''}`
+                div.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" ${todo.done ? 'checked' : ''} onclick="toggleTodo(${i})" class="accent-cyan-400">
+                        <span>${todo.text}</span>
+                    </div>
+                    <button onclick="deleteTodo(${i});event.stopImmediatePropagation()" class="text-red-400 text-xl">×</button>
+                `
+                container.appendChild(div)
+            })
+        }
+        function addTodo() {
+            const input = document.getElementById('todo-input')
+            if (!input.value.trim()) return
+            todos.push({ text: input.value.trim(), done: false })
+            input.value = ''
+            renderTodos()
+        }
+        function toggleTodo(i) { todos[i].done = !todos[i].done; renderTodos() }
+        function deleteTodo(i) { todos.splice(i, 1); renderTodos() }
+
+        // Form demo
+        function handleFormSubmit(e) {
+            e.preventDefault()
+            const success = document.getElementById('form-success')
+            success.classList.remove('hidden')
+            setTimeout(() => { success.classList.add('hidden'); e.target.reset() }, 2500)
+        }
+
+        // Project modal
+        function openProjectModal(id) {
+            const modal = document.getElementById('project-modal')
+            const content = document.getElementById('modal-content')
+            if (id === 1) {
+                content.innerHTML = `<h2 class="text-4xl font-semibold mb-4">This Portfolio</h2><p class="text-white/70">Simple, clean design with smooth animations — built exactly for internship applications.</p>`
+            } else if (id === 2) {
+                content.innerHTML = `<h2 class="text-4xl font-semibold mb-4">TaskFlow</h2><p class="text-white/70">The todo demo you see above is part of this project.</p>`
+            } else {
+                content.innerHTML = `<h2 class="text-4xl font-semibold mb-4">Expense Tracker</h2><p class="text-white/70">React dashboard with clean UI and live updates.</p>`
+            }
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeTailwind()
+            
+            // Initial todos
+            todos = [
+                { text: "Build simple animated portfolio", done: true },
+                { text: "Apply for web dev internship", done: false }
+            ]
+            renderTodos()
+            
+            console.log('%c✅ Simple & Animated Portfolio ready for Kiran Jala!', 'color:#00d4ff; font-weight:bold')
+            console.log('Copy → Save as index.html → Deploy on Vercel in seconds')
+        })
+    </script>
+</body>
+</html>
